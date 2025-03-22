@@ -69,6 +69,7 @@ public class AccountConnectionController {
         return "redirect:/connect-accounts";
     }
 
+    
     private boolean verifyRegularAccount(String username, String password,int sessionUserId) {
         User user = userService.findByUsername(username).get(0);
         if(user==null || user.getId() != sessionUserId){

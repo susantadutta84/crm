@@ -72,6 +72,7 @@ public class SecurityConfig {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/**/manager/**")).hasRole("MANAGER")
                         .requestMatchers("/employee/**").hasAnyRole("MANAGER", "EMPLOYEE")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/database/reset-data").hasRole("MANAGER")
                         .anyRequest().authenticated()
                 )
 
