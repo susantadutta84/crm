@@ -2,6 +2,7 @@ package site.easy.to.build.crm.service.customer;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 import site.easy.to.build.crm.repository.CustomerRepository;
 import site.easy.to.build.crm.entity.Customer;
@@ -46,7 +47,12 @@ public class CustomerServiceImpl implements CustomerService {
     public void delete(Customer customer) {
         customerRepository.delete(customer);
     }
-
+    
+    @Override
+    public List<Customer> saveAll(List<Customer> customers) {
+        return customerRepository.saveAll(customers);
+    }
+    
     @Override
     public List<Customer> getRecentCustomers(int userId, int limit) {
         Pageable pageable = PageRequest.of(0, limit);
@@ -56,5 +62,10 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public long countByUserId(int userId) {
         return customerRepository.countByUserId(userId);
+    }
+    
+    @Override
+    public Customer findByProfileId(@Param("profileId")int profileId) {
+        return customerRepository.findByProfileId(profileId);
     }
 }
